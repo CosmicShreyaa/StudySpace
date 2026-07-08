@@ -44,7 +44,7 @@ app.get("*", (_req, res) => {
 // ── Start ──────────────────────────────────────────────────────────────
 async function start() {
   await connectDB();
-  app.listen(PORT, () => {
+  app.listen(PORT, '0.0.0.0' () => {
     console.log(`🚀 StudySpace API server running on http://localhost:${PORT}`);
     console.log(`📚 API docs: http://localhost:${PORT}/api/health`);
   });
