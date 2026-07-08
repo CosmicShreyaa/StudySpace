@@ -1,0 +1,17 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: studyspace
+    env: node
+    buildCommand: |
+      npm install
+      npm run build
+      cd backend && npm install
+    startCommand: node backend/index.js
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: MONGO_URI
+        sync: false # You'll set this in the Render dashboard
+      - key: PORT
+        value: 10000
